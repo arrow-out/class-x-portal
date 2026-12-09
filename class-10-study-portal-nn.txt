@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 10 Study Portal — All PDFs & Chapter Filter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef2f8;
+      --text-main: #0f172a;
+      --text-muted: #5b667a;
+      --text-light: #8893a6;
+      --border: #e3e8f0;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --accent-soft: #dcfce7;
+      --blue: #2563eb;
+      --blue-soft: #eff6ff;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.07);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 14px 0;
+    }
+
+    /* Header */
+    .portal-header {
+      background: linear-gradient(145deg, #ffffff 0%, #f9fbff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeDown 0.45s var(--ease) both;
+    }
+
+    .portal-title {
+      text-align: center;
+      font-size: clamp(1.35rem, 4vw, 1.95rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .portal-subtitle {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .search-wrap {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 38px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 9px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .search-clear:hover {
+      background: #dce3ef;
+      color: var(--text-main);
+    }
+
+    /* Compact 2x2 Filter Grid */
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .filter-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 11px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
+      animation: fadeUp 0.45s var(--ease) both;
+    }
+
+    .filter-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .filter-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .step-badge {
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .filter-label {
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .compact-select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #d5dde9;
+      background: #f9fbfe;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
+    }
+
+    .compact-select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    /* Main Panel */
+    .catalog-panel {
+      margin-top: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px 13px;
+      box-shadow: var(--shadow-sm);
+      animation: fadeUp 0.5s var(--ease) both;
+    }
+
+    .catalog-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .catalog-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .catalog-crumb {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .catalog-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .count-pill {
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    /* Collapsible Chapter Drawer */
+    .chapter-drawer-bar {
+      margin-top: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chapter-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+
+    .chapter-toggle-btn:hover,
+    .chapter-toggle-btn.active {
+      background: var(--text-main);
+      color: #ffffff;
+      border-color: var(--text-main);
+    }
+
+    .chapter-toggle-btn .chevron {
+      transition: transform 0.25s var(--ease);
+      font-size: 0.72rem;
+    }
+
+    .chapter-toggle-btn.active .chevron {
+      transform: rotate(180deg);
+    }
+
+    .active-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease;
+    }
+
+    .active-filter-chip:hover {
+      transform: scale(1.02);
+    }
+
+    .chapter-panel {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.35s var(--ease), opacity 0.25s var(--ease), margin-top 0.25s var(--ease);
+    }
+
+    .chapter-panel.open {
+      max-height: 520px;
+      opacity: 1;
+      margin-top: 10px;
+    }
+
+    .chapter-box {
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px;
+    }
+
+    .chapter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chapter-pill {
+      border: 1px solid #dce3ee;
+      background: #ffffff;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s var(--ease);
+    }
+
+    .chapter-pill:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .chapter-pill.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.22);
+    }
+
+    /* Compact Part / Category Pills (2 cols on mobile, 4 cols on tablet/desktop) */
+    .part-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 11px;
+    }
+
+    @media (min-width: 720px) {
+      .part-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .part-btn {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #f9fbfe;
+      color: #334155;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.18s var(--ease);
+    }
+
+    .part-btn:hover {
+      border-color: #94a3b8;
+      background: #f1f5f9;
+    }
+
+    .part-btn.active {
+      background: #0f172a;
+      border-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+    }
+
+    .part-btn.active.mcq-tab {
+      background: #b45309;
+      border-color: #b45309;
+      color: #ffffff;
+    }
+
+    /* Compact PDF Grid: 2 cards per row on mobile, 3 on tablet, 4 on desktop */
+    .pdf-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 13px;
+    }
+
+    @media (min-width: 700px) {
+      .pdf-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+    }
+
+    @media (min-width: 980px) {
+      .pdf-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .pdf-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s var(--ease), box-shadow 0.22s var(--ease), border-color 0.22s var(--ease);
+      animation: cardPop 0.32s var(--ease) both;
+    }
+
+    .pdf-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #cbd5e1;
+    }
+
+    .pdf-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .pdf-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+    }
+
+    .pdf-part-tag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 105px;
+    }
+
+    .pdf-chapter {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .pdf-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pdf-desc {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .pdf-meta {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-light);
+      padding-top: 6px;
+      border-top: 1px dashed #e5eaf2;
+    }
+
+    .download-btn {
+      width: 100%;
+      padding: 7px 9px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.18s var(--ease), transform 0.15s var(--ease);
+    }
+
+    .download-btn:hover {
+      background: var(--accent-dark);
+    }
+
+    .download-btn:active {
+      transform: scale(0.97);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius-md);
+    }
+
+    .empty-state button {
+      margin-top: 10px;
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: none;
+      background: var(--text-main);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sync-banner {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sync-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-right: 6px;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes cardPop {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="portal-header">
+      <h1 class="portal-title">Class 10 Study Portal</h1>
+      <p class="portal-subtitle">Pick medium, subject, book &amp; chapter to grab any PDF in seconds</p>
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </span>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Search chapter, book, subject, or topic..."
+          autocomplete="off"
+        />
+        <button id="clearSearchBtn" class="search-clear" type="button" aria-label="Clear search">&times;</button>
+      </div>
+    </header>
+
+    <!-- 2x2 Compact Filter Grid -->
+    <section class="filter-grid" aria-label="Study Filters">
+      <div class="filter-card">
+        <div class="filter-top">
+          <span class="step-badge">1</span>
+          <label for="mediumSelect" class="filter-label">Study Medium</label>
+        </div>
+        <select id="mediumSelect" class="compact-select"></select>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-top">
+          <span class="step-badge">2</span>
+          <label for="subjectSelect" class="filter-label">Subject &amp; Electives</label>
+        </div>
+        <select id="subjectSelect" class="compact-select"></select>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-top">
+          <span class="step-badge">3</span>
+          <label for="bookSelect" class="filter-label">Book Filter</label>
+        </div>
+        <select id="bookSelect" class="compact-select"></select>
+      </div>
+
+      <div class="filter-card">
+        <div class="filter-top">
+          <span class="step-badge">4</span>
+          <label for="chapterSelect" class="filter-label">Chapter Filter</label>
+        </div>
+        <select id="chapterSelect" class="compact-select"></select>
+      </div>
+    </section>
+
+    <!-- Main PDF Catalog -->
+    <main class="catalog-panel">
+      <div class="catalog-head">
+        <div>
+          <h2 id="catalogHeading" class="catalog-title">All PDFs</h2>
+          <p id="catalogCrumb" class="catalog-crumb">Assamese Medium &bull; General Science &bull; All Books &bull; All Chapters</p>
+        </div>
+        <div class="catalog-stats">
+          <span id="pdfCountBadge" class="count-pill">0 PDFs</span>
+        </div>
+      </div>
+
+      <!-- Single Button to Expand/Collapse Chapter Pills -->
+      <div class="chapter-drawer-bar">
+        <button id="toggleChaptersBtn" class="chapter-toggle-btn" type="button" aria-expanded="false">
+          <span>Choose Chapter</span>
+          <span class="chevron">&#9662;</span>
+        </button>
+
+        <button id="activeChapterChip" class="active-filter-chip" type="button" style="display: none;" title="Tap to reset chapter">
+          <span id="activeChapterText"></span>
+          <span>&times;</span>
+        </button>
+      </div>
+
+      <div id="chapterPanel" class="chapter-panel">
+        <div class="chapter-box">
+          <div id="chapterPills" class="chapter-pills"></div>
+        </div>
+      </div>
+
+      <!-- Compact Part / Section Switcher -->
+      <div id="partTabs" class="part-grid" role="tablist" aria-label="PDF Sections">
+        <button type="button" class="part-btn active" data-part="all">All Parts</button>
+        <button type="button" class="part-btn" data-part="Part 1: Notes">Part 1: Notes</button>
+        <button type="button" class="part-btn" data-part="Part 2: Q&A">Part 2: Q&amp;A</button>
+        <button type="button" class="part-btn mcq-tab" data-part="MCQs Only">MCQs Only</button>
+      </div>
+
+      <!-- Compact Cards Grid -->
+      <div id="pdfGrid" class="pdf-grid"></div>
+
+      <!-- Optional Remote JSON Auto-Sync Status -->
+      <div class="sync-banner">
+        <div>
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">Built-in catalog active</span>
+        </div>
+        <span id="syncTimestamp"></span>
+      </div>
+    </main>
+  </div>
+
+  <!-- Optional Remote JSON Feed Config (edit REMOTE_JSON_URL when ready) -->
+  <script>
+    window.PORTAL_CONFIG = {
+      // Set a public raw JSON URL here whenever you want automatic remote updates
+      // Example: "https://raw.githubusercontent.com/<user>/<repo>/main/pdfs.json"
+      REMOTE_JSON_URL: ""
+    };
+  </script>
+
+  <script>
+    const DEFAULT_PDFS = [
+      {
+        id: "sci-as-1",
+        medium: "Assamese Medium",
+        subject: "General Science",
+        book: "Class 10 Science Textbook",
+        chapter: "Acids, Bases and Salts",
+        part: "Part 2: Q&A",
+        title: "অধ্যায় ২: এছিড, ক্ষাৰক আৰু লৱণ — সম্পূৰ্ণ প্ৰশ্ন-উত্তৰ",
+        desc: "Textbook exercises, chemical equations, and key exam notes in Assamese.",
+        pages: 5,
+        size: "77 KB",
+        url: "#pdf-acids-bases-salts-as"
+      },
+      {
+        id: "sci-as-2",
+        medium: "Assamese Medium",
+        subject: "General Science",
+        book: "Class 10 Science Textbook",
+        chapter: "How do Organisms Reproduce?",
+        part: "Part 2: Q&A",
+        title: "অধ্যায় ৮: জীৱই কেনেকৈ বংশবিস্তাৰ কৰে? — Complete Q&A",
+        desc: "Detailed answers, diagrams guide, and quick revision points.",
+        pages: 5,
+        size: "75 KB",
+        url: "#pdf-reproduction-as-1"
+      },
+      {
+        id: "sci-as-3",
+        medium: "Assamese Medium",
+        subject: "General Science",
+        book: "Class 10 Science Guide",
+        chapter: "How do Organisms Reproduce?",
+        part: "Part 1: Notes",
+        title: "অধ্যায় ৮: জীৱই কেনেকৈ বংশবিস্তাৰ কৰে? — Assamese + Easy Notes",
+        desc: "Simplified notes and key terms for fast recall before exams.",
+        pages: 5,
+        size: "72 KB",
+        url: "#pdf-reproduction-as-2"
+      },
+      {
+        id: "sci-as-4",
+        medium: "Assamese Medium",
+        subject: "General Science",
+        book: "Class 10 Science Textbook",
+        chapter: "Electricity",
+        part: "Part 2: Q&A",
+        title: "অধ্যায় ১২: বিদ্যুৎ (Electricity) — Complete Q&A & Formulas",
+        desc: "Ohm's law, series/parallel circuits, and solved numericals.",
+        pages: 6,
+        size: "80 KB",
+        url: "#pdf-electricity-as-1"
+      },
+      {
+        id: "sci-as-5",
+        medium: "Assamese Medium",
+        subject: "General Science",
+        book: "Class 10 Science Guide",
+        chapter: "Electricity",
+        part: "Part 2: Q&A",
+        title: "অধ্যায় ১২: বিদ্যুৎ — Complete Solved Numericals & Notes",
+        desc: "Step-by-step numerical solutions and important definitions.",
+        pages: 9,
+        size: "96 KB",
+        url: "#pdf-electricity-as-2"
+      },
+      {
+        id: "sci-as-6",
+        medium: "Assamese Medium",
+        subject: "General Science",
+        book: "Class 10 Science Textbook",
+        chapter: "Our Environment",
+        part: "Part 2: Q&A",
+        title: "অধ্যায় ১৫: আমাৰ পৰিৱেশ (Our Environment) — Complete Q&A",
+        desc: "Ecosystems, food chains, ozone layer, and waste management.",
+        pages: 6,
+        size: "78 KB",
+        url: "#pdf-environment-as"
+      },
+      {
+        id: "sci-as-7",
+        medium: "Assamese Medium",
+        subject: "General Science",
+        book: "Class 10 Science Textbook",
+        chapter: "Management of Natural Resources",
+        part: "Part 2: Q&A",
+        title: "অধ্যায় ১৬: প্ৰাকৃতিক সম্পদৰ ব্যৱস্থাপনা — Complete Q&A",
+        desc: "Sustainable development, 5 R's, water harvesting, and conservation.",
+        pages: 6,
+        size: "76 KB",
+        url: "#pdf-resources-as"
+      },
+      {
+        id: "sci-as-8",
+        medium: "Assamese Medium",
+        subject: "General Science",
+        book: "Class 10 Science Revision Bank",
+        chapter: "Light - Reflection and Refraction",
+        part: "Part 1: Notes",
+        title: "পদাৰ্থ বিজ্ঞান (Physics Chapters 10, 11, 12, 13 & 14) — Summary",
+        desc: "Formula sheet, ray rules, and chapter highlights in one pack.",
+        pages: 11,
+        size: "112 KB",
+        url: "#pdf-physics-summary-as"
+      },
+      {
+        id: "sci-as-9",
+        medium: "Assamese Medium",
+        subject: "General Science",
+        book: "Class 10 Science Revision Bank",
+        chapter: "Life Processes",
+        part: "Part 1: Notes",
+        title: "জীৱ বিজ্ঞান (Biology Chapters 6, 7, 8, 9 & 15) — Key Notes",
+        desc: "Structured biology revision notes for quick last-minute prep.",
+        pages: 10,
+        size: "104 KB",
+        url: "#pdf-biology-summary-as"
+      },
+      {
+        id: "sci-as-mcq-1",
+        medium: "Assamese Medium",
+        subject: "General Science",
+        book: "Class 10 MCQ Bank",
+        chapter: "Chemical Reactions and Equations",
+        part: "MCQs Only",
+        title: "অধ্যায় ১: ৰাসায়নিক বিক্ৰিয়া আৰু সমীকৰণ — Objective MCQs",
+        desc: "High-yield multiple choice questions with answer key.",
+        pages: 4,
+        size: "54 KB",
+        url: "#pdf-mcq-chem-as"
+      },
+      {
+        id: "math-as-1",
+        medium: "Assamese Medium",
+        subject: "Mathematics",
+        book: "Class 10 Maths Textbook",
+        chapter: "Real Numbers",
+        part: "Part 2: Q&A",
+        title: "অধ্যায় ১: বাস্তৱ সংখ্যা (Real Numbers) — Solved Exercises",
+        desc: "Euclid's division lemma, HCF/LCM, and irrational number proofs.",
+        pages: 8,
+        size: "92 KB",
+        url: "#pdf-maths-real-as"
+      },
+      {
+        id: "math-as-2",
+        medium: "Assamese Medium",
+        subject: "Mathematics",
+        book: "Class 10 Maths Formula & MCQ",
+        chapter: "Quadratic Equations",
+        part: "MCQs Only",
+        title: "অধ্যায় ৪: দ্বিঘাত সমীকৰণ — MCQs & Short Practice",
+        desc: "Discriminant, nature of roots, and exam-style objective questions.",
+        pages: 5,
+        size: "61 KB",
+        url: "#pdf-maths-quad-mcq"
+      },
+      {
+        id: "soc-as-1",
+        medium: "Assamese Medium",
+        subject: "Social Science",
+        book: "Class 10 Social Science",
+        chapter: "Nationalism in India",
+        part: "Part 1: Notes",
+        title: "ভাৰতত জাতীয়তাবাদ — Short Notes & Timeline",
+        desc: "Key movements, dates, and important exam questions.",
+        pages: 7,
+        size: "84 KB",
+        url: "#pdf-social-nat-as"
+      },
+      {
+        id: "eng-1",
+        medium: "English Medium",
+        subject: "English",
+        book: "First Flight & Footprints",
+        chapter: "A Letter to God",
+        part: "Part 2: Q&A",
+        title: "A Letter to God — Summary, Word Meanings & Q&A",
+        desc: "Character sketch, textual answers, and extract-based questions.",
+        pages: 6,
+        size: "68 KB",
+        url: "#pdf-eng-letter"
+      },
+      {
+        id: "sci-en-1",
+        medium: "English Medium",
+        subject: "General Science",
+        book: "Class 10 Science NCERT/SEBA",
+        chapter: "Magnetic Effects of Electric Current",
+        part: "Part 1: Notes",
+        title: "Magnetic Effects of Electric Current — Concept Notes",
+        desc: "Right-hand thumb rule, Fleming's rules, and domestic circuits.",
+        pages: 7,
+        size: "88 KB",
+        url: "#pdf-sci-mag-en"
+      }
+    ];
+
+    let allPdfs = [...DEFAULT_PDFS];
+    let chaptersDrawerOpen = false;
+
+    const state = {
+      medium: "ALL",
+      subject: "ALL",
+      book: "ALL",
+      chapter: "ALL",
+      part: "all",
+      search: ""
+    };
+
+    const els = {
+      searchInput: document.getElementById("searchInput"),
+      clearSearchBtn: document.getElementById("clearSearchBtn"),
+      mediumSelect: document.getElementById("mediumSelect"),
+      subjectSelect: document.getElementById("subjectSelect"),
+      bookSelect: document.getElementById("bookSelect"),
+      chapterSelect: document.getElementById("chapterSelect"),
+      catalogHeading: document.getElementById("catalogHeading"),
+      catalogCrumb: document.getElementById("catalogCrumb"),
+      pdfCountBadge: document.getElementById("pdfCountBadge"),
+      toggleChaptersBtn: document.getElementById("toggleChaptersBtn"),
+      chapterPanel: document.getElementById("chapterPanel"),
+      chapterPills: document.getElementById("chapterPills"),
+      activeChapterChip: document.getElementById("activeChapterChip"),
+      activeChapterText: document.getElementById("activeChapterText"),
+      partTabs: document.getElementById("partTabs"),
+      pdfGrid: document.getElementById("pdfGrid"),
+      syncStatusText: document.getElementById("syncStatusText"),
+      syncTimestamp: document.getElementById("syncTimestamp")
+    };
+
+    function uniqueSorted(items, key) {
+      return [...new Set(items.map((x) => x[key]).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    }
+
+    function populateSelect(selectEl, values, allLabel, selectedValue) {
+      const options = [`<option value="ALL">${allLabel}</option>`].concat(
+        values.map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`)
+      );
+      selectEl.innerHTML = options.join("");
+      selectEl.value = values.includes(selectedValue) ? selectedValue : "ALL";
+      return selectEl.value;
+    }
+
+    function getScopedPdfs(excludeKey) {
+      return allPdfs.filter((item) => {
+        if (excludeKey !== "medium" && state.medium !== "ALL" && item.medium !== state.medium) return false;
+        if (excludeKey !== "subject" && state.subject !== "ALL" && item.subject !== state.subject) return false;
+        if (excludeKey !== "book" && state.book !== "ALL" && item.book !== state.book) return false;
+        if (excludeKey !== "chapter" && state.chapter !== "ALL" && item.chapter !== state.chapter) return false;
+        return true;
+      });
+    }
+
+    function syncFilters() {
+      state.medium = populateSelect(
+        els.mediumSelect,
+        uniqueSorted(allPdfs, "medium"),
+        "All Mediums",
+        state.medium
+      );
+
+      const subjectPool = allPdfs.filter((x) => state.medium === "ALL" || x.medium === state.medium);
+      state.subject = populateSelect(
+        els.subjectSelect,
+        uniqueSorted(subjectPool, "subject"),
+        "All Subjects",
+        state.subject
+      );
+
+      const bookPool = subjectPool.filter((x) => state.subject === "ALL" || x.subject === state.subject);
+      state.book = populateSelect(
+        els.bookSelect,
+        uniqueSorted(bookPool, "book"),
+        "All Books",
+        state.book
+      );
+
+      const chapterPool = bookPool.filter((x) => state.book === "ALL" || x.book === state.book);
+      const chapters = uniqueSorted(chapterPool, "chapter");
+      state.chapter = populateSelect(
+        els.chapterSelect,
+        chapters,
+        "All Chapters",
+        state.chapter
+      );
+
+      renderChapterPills(chapters);
+      updateChapterChip();
+      renderCatalog();
+    }
+
+    function renderChapterPills(chapters) {
+      const allBtn = `<button type="button" class="chapter-pill ${state.chapter === "ALL" ? "selected" : ""}" data-chapter="ALL">All Chapters</button>`;
+      const itemBtns = chapters.map((ch) => {
+        const active = state.chapter === ch ? "selected" : "";
+        return `<button type="button" class="chapter-pill ${active}" data-chapter="${escapeHtml(ch)}">${escapeHtml(ch)}</button>`;
+      });
+      els.chapterPills.innerHTML = allBtn + itemBtns.join("");
+    }
+
+    function updateChapterChip() {
+      if (state.chapter !== "ALL") {
+        els.activeChapterText.textContent = `Chapter: ${state.chapter}`;
+        els.activeChapterChip.style.display = "inline-flex";
+      } else {
+        els.activeChapterChip.style.display = "none";
+      }
+    }
+
+    function getFilteredPdfs() {
+      const q = state.search.trim().toLowerCase();
+      return allPdfs.filter((item) => {
+        if (state.medium !== "ALL" && item.medium !== state.medium) return false;
+        if (state.subject !== "ALL" && item.subject !== state.subject) return false;
+        if (state.book !== "ALL" && item.book !== state.book) return false;
+        if (state.chapter !== "ALL" && item.chapter !== state.chapter) return false;
+        if (state.part !== "all" && item.part !== state.part) return false;
+        if (q) {
+          const hay = `${item.title} ${item.desc} ${item.chapter} ${item.book} ${item.subject} ${item.medium} ${item.part}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderCatalog() {
+      const list = getFilteredPdfs();
+
+      els.catalogHeading.textContent =
+        state.chapter !== "ALL"
+          ? state.chapter
+          : state.subject !== "ALL"
+          ? `${state.subject} PDFs`
+          : "All PDFs";
+
+      els.catalogCrumb.textContent = [
+        state.medium === "ALL" ? "All Mediums" : state.medium,
+        state.subject === "ALL" ? "All Subjects" : state.subject,
+        state.book === "ALL" ? "All Books" : state.book,
+        state.chapter === "ALL" ? "All Chapters" : state.chapter
+      ].join(" • ");
+
+      els.pdfCountBadge.textContent = `${list.length} ${list.length === 1 ? "PDF" : "PDFs"}`;
+
+      if (!list.length) {
+        els.pdfGrid.innerHTML = `
+          <div class="empty-state">
+            <p><strong>No PDFs match your current filter.</strong></p>
+            <button type="button" id="resetAllBtn">Reset Filters</button>
+          </div>
+        `;
+        const resetBtn = document.getElementById("resetAllBtn");
+        if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
+        return;
+      }
+
+      els.pdfGrid.innerHTML = list
+        .map((pdf, idx) => {
+          const delay = Math.min(idx * 25, 250);
+          return `
+            <article class="pdf-card" style="animation-delay:${delay}ms">
+              <div>
+                <div class="pdf-card-top">
+                  <span class="pdf-badge">PDF</span>
+                  <span class="pdf-part-tag">${escapeHtml(pdf.part || "Notes")}</span>
+                </div>
+                <div class="pdf-chapter" style="margin-top:6px;">${escapeHtml(pdf.chapter || pdf.subject)}</div>
+                <h3 class="pdf-title" style="margin-top:3px;">${escapeHtml(pdf.title)}</h3>
+                <p class="pdf-desc" style="margin-top:4px;">${escapeHtml(pdf.desc || "")}</p>
+              </div>
+              <div>
+                <div class="pdf-meta">${escapeHtml(String(pdf.pages || "—"))} Pages &bull; ${escapeHtml(pdf.size || "—")}</div>
+                <a class="download-btn" style="margin-top:7px;" href="${escapeAttribute(pdf.url || "#")}" download target="_blank" rel="noopener">
+                  <span>Download</span>
+                </a>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function resetAllFilters() {
+      state.medium = "ALL";
+      state.subject = "ALL";
+      state.book = "ALL";
+      state.chapter = "ALL";
+      state.part = "all";
+      state.search = "";
+      els.searchInput.value = "";
+      els.clearSearchBtn.classList.remove("visible");
+      els.partTabs.querySelectorAll(".part-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.part === "all");
+      });
+      syncFilters();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttribute(url) {
+      const trimmed = String(url || "#").trim();
+      if (/^(https?:\/\/|\/|#|\.\/)/i.test(trimmed)) return escapeHtml(trimmed);
+      return "#";
+    }
+
+    // Events
+    els.mediumSelect.addEventListener("change", (e) => {
+      state.medium = e.target.value;
+      state.subject = "ALL";
+      state.book = "ALL";
+      state.chapter = "ALL";
+      syncFilters();
+    });
+
+    els.subjectSelect.addEventListener("change", (e) => {
+      state.subject = e.target.value;
+      state.book = "ALL";
+      state.chapter = "ALL";
+      syncFilters();
+    });
+
+    els.bookSelect.addEventListener("change", (e) => {
+      state.book = e.target.value;
+      state.chapter = "ALL";
+      syncFilters();
+    });
+
+    els.chapterSelect.addEventListener("change", (e) => {
+      state.chapter = e.target.value;
+      syncFilters();
+    });
+
+    els.toggleChaptersBtn.addEventListener("click", () => {
+      chaptersDrawerOpen = !chaptersDrawerOpen;
+      els.toggleChaptersBtn.classList.toggle("active", chaptersDrawerOpen);
+      els.toggleChaptersBtn.setAttribute("aria-expanded", String(chaptersDrawerOpen));
+      els.chapterPanel.classList.toggle("open", chaptersDrawerOpen);
+    });
+
+    els.chapterPills.addEventListener("click", (e) => {
+      const pill = e.target.closest(".chapter-pill");
+      if (!pill) return;
+      state.chapter = pill.dataset.chapter;
+      syncFilters();
+    });
+
+    els.activeChapterChip.addEventListener("click", () => {
+      state.chapter = "ALL";
+      syncFilters();
+    });
+
+    els.partTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".part-btn");
+      if (!btn) return;
+      state.part = btn.dataset.part;
+      els.partTabs.querySelectorAll(".part-btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+      });
+      renderCatalog();
+    });
+
+    els.searchInput.addEventListener("input", (e) => {
+      state.search = e.target.value;
+      els.clearSearchBtn.classList.toggle("visible", state.search.length > 0);
+      renderCatalog();
+    });
+
+    els.clearSearchBtn.addEventListener("click", () => {
+      state.search = "";
+      els.searchInput.value = "";
+      els.clearSearchBtn.classList.remove("visible");
+      renderCatalog();
+    });
+
+    // Optional Remote JSON Auto-Sync
+    async function loadRemoteJsonIfConfigured() {
+      const url = window.PORTAL_CONFIG && window.PORTAL_CONFIG.REMOTE_JSON_URL;
+      if (!url) {
+        els.syncStatusText.textContent = "Built-in catalog active (connect REMOTE_JSON_URL for live JSON sync)";
+        return;
+      }
+      try {
+        els.syncStatusText.textContent = "Syncing latest PDFs from JSON feed...";
+        const res = await fetch(`${url}${url.includes("?") ? "&" : "?"}t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : Array.isArray(data.pdfs) ? data.pdfs : null;
+        if (!items || !items.length) throw new Error("Invalid JSON structure");
+        allPdfs = items;
+        syncFilters();
+        els.syncStatusText.textContent = `Live synced (${items.length} PDFs)`;
+        els.syncTimestamp.textContent = `Updated ${new Date().toLocaleTimeString()}`;
+      } catch (err) {
+        els.syncStatusText.textContent = "Using built-in catalog (remote JSON unreachable)";
+      }
+    }
+
+    syncFilters();
+    loadRemoteJsonIfConfigured();
+  </script>
+</body>
+</html>
