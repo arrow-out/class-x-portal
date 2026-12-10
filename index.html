@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+<title>Class 10 Study Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+</script>
+<style>
+:root {
+  --bg-page: #f5f7fb;
+  --bg-card: #ffffff;
+  --bg-soft: #eef2f8;
+  --text-main: #0f172a;
+  --text-muted: #5b667a;
+  --text-light: #7c879a;
+  --border: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --accent: #16a34a;
+  --accent-dark: #15803d;
+  --accent-soft: #dcfce7;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --violet: #7c3aed;
+  --violet-soft: #f3e8ff;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 9px;
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  font-family: 'Inter', 'Noto Sans Bengali', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.45;
+  min-height: 100vh;
+  padding-bottom: 56px;
+}
+
+.container {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 14px 14px 0;
+}
+
+.header-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 12px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.portal-title {
+  font-size: clamp(1.3rem, 3.8vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 118px;
+  min-width: 118px;
+  max-width: 118px;
+  height: 30px;
+  min-height: 30px;
+  max-height: 30px;
+  padding: 0 11px;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.14);
+  user-select: none;
+  overflow: hidden;
+  transform: none !important;
+  flex-shrink: 0;
+}
+
+.live-dot {
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  min-height: 9px;
+  border-radius: 50%;
+  background: #16a34a;
+  border: 1.5px solid #86efac;
+  display: inline-block;
+  flex-shrink: 0;
+  animation: greenBtnZoom 1.1s ease-in-out infinite;
+}
+
+@keyframes greenBtnZoom {
+  0%, 100% { transform: scale(0.75); background: #16a34a; }
+  50% { transform: scale(1.32); background: #22c55e; }
+}
+
+.live-value-slot {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #4ade80;
+  font-weight: 800;
+}
+
+.admin-login-btn {
+  border: 1px solid #cbd5e1;
+  background: #0f172a;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.admin-login-btn.unlocked {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+.search-wrap {
+  position: relative;
+  margin-top: 12px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border);
+  background: #f9fbfe;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  outline: none;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  background: #ffffff;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.filter-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 11px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-label {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.filter-select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: #f8fafc;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.admin-panel {
+  display: none;
+  background: #ffffff;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-panel.open {
+  display: block;
+}
+
+.admin-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.ai-status-box {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #166534;
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.ai-multi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.ai-item-card {
+  background: #ffffff;
+  border: 1.5px solid #86efac;
+  border-radius: 10px;
+  padding: 10px;
+  color: #0f172a;
+  font-size: 0.76rem;
+}
+
+.ai-item-top-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ai-pdf-thumb-box {
+  width: 64px;
+  min-width: 64px;
+  height: 82px;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.ai-pdf-thumb-box canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ai-pdf-badge-mini {
+  position: absolute;
+  bottom: 3px;
+  left: 3px;
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.ai-file-meta-col {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-orig-filename {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0f172a;
+  word-break: break-word;
+  margin-bottom: 3px;
+}
+
+.ai-orig-submeta {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 5px;
+}
+
+.ai-item-title-input {
+  width: 100%;
+  font-weight: 800;
+  color: #14532d;
+  font-size: 0.82rem;
+  padding: 5px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #f8fafc;
+}
+
+.ai-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+@media (max-width: 520px) {
+  .ai-edit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ai-mini-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ai-mini-lbl {
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.ai-mini-sel {
+  width: 100%;
+  padding: 5px 7px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.progress-box {
+  display: none;
+  background: #f8fafc;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+
+.progress-box.show {
+  display: block;
+}
+
+.progress-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 6px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #16a34a, #22c55e);
+  border-radius: 999px;
+  transition: width 0.18s ease;
+}
+
+.queue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.queue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 6px 9px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.field-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.field-ctrl {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  font-family: inherit;
+  font-size: 0.84rem;
+  background: #ffffff;
+  color: var(--text-main);
+}
+
+.btn-green {
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--accent);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.btn-green:hover {
+  background: var(--accent-dark);
+}
+
+.btn-green:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.catalog-panel {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.catalog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.catalog-title {
+  font-size: 1.06rem;
+  font-weight: 800;
+}
+
+.count-pill {
+  background: var(--bg-soft);
+  color: var(--text-main);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.pdf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 760px) {
+  .pdf-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pdf-card {
+  position: relative;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.pdf-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
+}
+
+.corner-dl {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  background: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 7px;
+  border: none;
+  cursor: pointer;
+}
+
+.tags-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding-right: 66px;
+  margin-bottom: 6px;
+}
+
+.tag {
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.tag-pdf { background: #fee2e2; color: #b91c1c; }
+.tag-med { background: var(--violet-soft); color: var(--violet); }
+.tag-sub { background: var(--amber-soft); color: var(--amber); }
+
+.pdf-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.pdf-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.pdf-meta {
+  font-size: 0.7rem;
+  color: var(--text-light);
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.admin-item-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.btn-sm {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--text-main);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-sm.del {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #dc2626;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 34px 16px;
+  background: #f8fafc;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 90;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 760px;
+  max-height: 88vh;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+}
+
+.modal-head {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.modal-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+}
+
+.modal-close {
+  border: none;
+  background: #ef4444;
+  color: #ffffff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 14px;
+  overflow-y: auto;
+}
+
+.toast-msg {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #0f172a;
+  color: #ffffff;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.2s ease;
+  z-index: 100;
+}
+
+.toast-msg.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <header class="header-card">
+    <div class="header-top">
+      <div>
+        <h1 class="portal-title">Class 10 Study Portal</h1>
+      </div>
+      <div class="header-actions">
+        <span class="live-pill" aria-live="polite">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="liveCountValue" class="live-value-slot">5.2k live</span>
+        </span>
+        <button id="adminToggleBtn" class="admin-login-btn" type="button">Admin Login</button>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <input id="searchBox" class="search-input" type="search" placeholder="Search PDFs by title, subject, or medium..." autocomplete="off" />
+    </div>
+  </header>
+
+  <section class="filter-grid" aria-label="Filters">
+    <div class="filter-box">
+      <label for="mediumFilter" class="filter-label">1. Study Medium</label>
+      <select id="mediumFilter" class="filter-select">
+        <option value="ALL">All Mediums</option>
+        <option value="Assamese Medium">Assamese Medium</option>
+        <option value="English Medium">English Medium</option>
+      </select>
+    </div>
+
+    <div class="filter-box">
+      <label for="subjectFilter" class="filter-label">2. Subject</label>
+      <select id="subjectFilter" class="filter-select">
+        <option value="ALL">All Subjects</option>
+        <option value="General Science">General Science</option>
+        <option value="Mathematics">Mathematics</option>
+        <option value="Social Science">Social Science</option>
+        <option value="English">English</option>
+        <option value="Assamese (MIL)">Assamese (MIL)</option>
+        <option value="Arabic">Arabic</option>
+        <option value="Elective Mathematics">Elective Mathematics</option>
+        <option value="Advanced Mathematics">Advanced Mathematics</option>
+        <option value="Computer Science">Computer Science</option>
+        <option value="Other">Other</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Admin Upload Panel (opens cleanly after password login — zero keys or cloud boxes) -->
+  <section id="adminPanel" class="admin-panel" aria-label="Admin Upload Panel">
+    <div class="admin-panel-head">
+      <div>
+        <strong style="font-size:0.9rem;color:var(--accent-dark);">Upload PDFs</strong>
+        <div style="font-size:0.74rem;color:var(--text-muted);">Choose 1 or multiple PDFs — AI detects details and lets you tap to change</div>
+      </div>
+      <button id="logoutAdminBtn" class="btn-sm del" type="button">Logout</button>
+    </div>
+
+    <div id="aiPlacementPreview" class="ai-status-box">
+      Select one or multiple PDF files to preview each PDF and auto-detect Medium, Subject, Book, and Chapter.
+    </div>
+
+    <div id="uploadProgressBox" class="progress-box">
+      <div class="progress-top">
+        <span id="uploadProgressLabel">Uploading PDFs...</span>
+        <span id="uploadProgressPercent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="uploadProgressFill" class="progress-fill"></div>
+      </div>
+      <div id="uploadQueueList" class="queue-list"></div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field-wrap">
+        <label for="pdfFileInput" class="field-label">Select PDF File(s)</label>
+        <input id="pdfFileInput" class="field-ctrl" type="file" accept="application/pdf,.pdf" multiple />
+      </div>
+    </div>
+
+    <div style="margin-top:12px;">
+      <button id="uploadPdfSubmitBtn" class="btn-green" type="button">Upload PDFs</button>
+    </div>
+  </section>
+
+  <main class="catalog-panel">
+    <div class="catalog-head">
+      <h2 id="catalogHeading" class="catalog-title">Study PDFs</h2>
+      <span id="pdfCountBadge" class="count-pill">0 PDFs</span>
+    </div>
+    <div id="pdfCardsGrid" class="pdf-grid"></div>
+  </main>
+</div>
+
+<!-- Password Login Modal -->
+<div id="loginModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:380px;">
+    <div class="modal-head">
+      <h3 class="modal-title">Admin Password Login</h3>
+      <button id="loginModalClose" class="modal-close" type="button">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;">Enter password to unlock PDF upload.</p>
+      <div class="field-wrap" style="margin-bottom:10px;">
+        <label for="passcodeInput" class="field-label">Password</label>
+        <input id="passcodeInput" class="field-ctrl" type="password" placeholder="Enter password" autocomplete="off" />
+      </div>
+      <button id="confirmLoginBtn" class="btn-green" style="width:100%;" type="button">Unlock Upload</button>
+    </div>
+  </div>
+</div>
+
+<!-- PDF Viewer Modal -->
+<div id="pdfViewerModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="viewerTitle" class="modal-title">PDF Preview</h3>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button id="viewerDownloadBtn" class="corner-dl" style="position:static;padding:6px 10px;font-size:0.76rem;" type="button">Download</button>
+        <button id="viewerCloseBtn" class="modal-close" type="button">&times;</button>
+      </div>
+    </div>
+    <div id="viewerContent" class="modal-body"></div>
+  </div>
+</div>
+
+<div id="toastBanner" class="toast-msg"></div>
+
+<script>
+(function () {
+  var DB_NAME = "Class10StudyPortalDB_v15";
+  var STORE_NAME = "pdfs";
+  var ADMIN_PASS = "BRDEXM2027";
+
+  var state = {
+    isAdmin: false,
+    medium: "ALL",
+    subject: "ALL",
+    search: "",
+    items: []
+  };
+
+  var els = {
+    liveCountValue: document.getElementById("liveCountValue"),
+    adminToggleBtn: document.getElementById("adminToggleBtn"),
+    searchBox: document.getElementById("searchBox"),
+    mediumFilter: document.getElementById("mediumFilter"),
+    subjectFilter: document.getElementById("subjectFilter"),
+    adminPanel: document.getElementById("adminPanel"),
+    logoutAdminBtn: document.getElementById("logoutAdminBtn"),
+    aiPlacementPreview: document.getElementById("aiPlacementPreview"),
+    uploadProgressBox: document.getElementById("uploadProgressBox"),
+    uploadProgressLabel: document.getElementById("uploadProgressLabel"),
+    uploadProgressPercent: document.getElementById("uploadProgressPercent"),
+    uploadProgressFill: document.getElementById("uploadProgressFill"),
+    uploadQueueList: document.getElementById("uploadQueueList"),
+    pdfFileInput: document.getElementById("pdfFileInput"),
+    uploadPdfSubmitBtn: document.getElementById("uploadPdfSubmitBtn"),
+    pdfCountBadge: document.getElementById("pdfCountBadge"),
+    pdfCardsGrid: document.getElementById("pdfCardsGrid"),
+    loginModal: document.getElementById("loginModal"),
+    loginModalClose: document.getElementById("loginModalClose"),
+    passcodeInput: document.getElementById("passcodeInput"),
+    confirmLoginBtn: document.getElementById("confirmLoginBtn"),
+    pdfViewerModal: document.getElementById("pdfViewerModal"),
+    viewerTitle: document.getElementById("viewerTitle"),
+    viewerDownloadBtn: document.getElementById("viewerDownloadBtn"),
+    viewerCloseBtn: document.getElementById("viewerCloseBtn"),
+    viewerContent: document.getElementById("viewerContent"),
+    toastBanner: document.getElementById("toastBanner")
+  };
+
+  function showToast(msg) {
+    if (!els.toastBanner) return;
+    els.toastBanner.textContent = msg;
+    els.toastBanner.classList.add("show");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(function () {
+      els.toastBanner.classList.remove("show");
+    }, 2400);
+  }
+
+  function esc(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  /* =========================================================
+     Persistent IndexedDB Storage (No external keys or auth errors)
+     ========================================================= */
+  function openDb() {
+    return new Promise(function (resolve, reject) {
+      if (!window.indexedDB) return reject(new Error("IndexedDB unavailable"));
+      var req = window.indexedDB.open(DB_NAME, 1);
+      req.onupgradeneeded = function (e) {
+        var db = e.target.result;
+        if (!db.objectStoreNames.contains(STORE_NAME)) {
+          db.createObjectStore(STORE_NAME, { keyPath: "id" });
+        }
+      };
+      req.onsuccess = function (e) { resolve(e.target.result); };
+      req.onerror = function (e) { reject(e.target.error); };
+    });
+  }
+
+  function loadAllPdfsFromDb() {
+    return openDb().then(function (db) {
+      return new Promise(function (resolve) {
+        var tx = db.transaction(STORE_NAME, "readonly");
+        var req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = function () {
+          var list = req.result || [];
+          list.sort(function (a, b) { return (b.createdAt || 0) - (a.createdAt || 0); });
+          resolve(list);
+        };
+        req.onerror = function () { resolve([]); };
+      });
+    }).catch(function () { return []; });
+  }
+
+  function savePdfToDb(rec) {
+    return openDb().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var tx = db.transaction(STORE_NAME, "readwrite");
+        var req = tx.objectStore(STORE_NAME).put(rec);
+        req.onsuccess = function () { resolve(true); };
+        req.onerror = function () { reject(req.error || new Error("Save failed")); };
+      });
+    });
+  }
+
+  function deletePdfFromDb(id) {
+    return openDb().then(function (db) {
+      return new Promise(function (resolve) {
+        var tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = function () { resolve(true); };
+        tx.onerror = function () { resolve(false); };
+      });
+    }).catch(function () { return false; });
+  }
+
+  /* =========================================================
+     Fixed-Size Realistic Live Counter Pill (1..55,000, k format)
+     ========================================================= */
+  function formatCompactMetric(n) {
+    var num = Math.max(1, Math.min(55000, Math.round(Number(n) || 1)));
+    if (num >= 1000) {
+      return (num / 1000).toFixed(1).replace(/\.0$/, "") + "k live";
+    }
+    return String(num) + " live";
+  }
+
+  var REALISTIC_LIVE_SEQUENCE = [
+    14, 28, 46, 75, 118, 165, 220, 195, 260, 340,
+    430, 520, 485, 610, 740, 890, 1050, 1220, 1140, 1380,
+    1620, 1890, 2150, 2020, 2340, 2690, 3050, 3420, 3210, 3680,
+    4150, 4620, 5100, 4850, 5390, 5980, 6540, 7120, 6780, 7450,
+    8190, 8920, 9650, 9120, 9880, 10750, 11620, 12480, 11900, 12850,
+    13900, 14950, 16100, 15300, 16600, 17950, 19300, 20750, 19800, 21400,
+    23100, 24850, 26500, 25200, 27100, 29050, 31000, 32950, 31400, 33600,
+    35850, 38100, 40400, 38700, 41200, 43750, 46300, 48900, 46800, 49500,
+    52100, 54200, 54950, 53100, 50800, 48200, 49600, 46900, 44100, 41300,
+    42700, 39800, 36900, 34100, 35400, 32500, 29600, 26800, 28100, 25200,
+    22400, 19700, 20900, 18200, 15600, 13100, 14200, 11800, 9500, 7400,
+    8100, 6200, 4500, 3100, 3600, 2400, 1450, 820, 410, 160
+  ];
+
+  var seqIdx = 32;
+  var seqDir = 1;
+
+  function tickLiveCount() {
+    var baseVal = REALISTIC_LIVE_SEQUENCE[seqIdx];
+    var jitterRange = Math.max(2, Math.round(baseVal * 0.035));
+    var jitter = Math.floor(Math.random() * (jitterRange * 2 + 1)) - jitterRange;
+    var displayVal = Math.max(1, Math.min(55000, baseVal + jitter));
+
+    if (els.liveCountValue) {
+      els.liveCountValue.textContent = formatCompactMetric(displayVal);
+    }
+
+    if (Math.random() < 0.08 && seqIdx > 8 && seqIdx < REALISTIC_LIVE_SEQUENCE.length - 9) {
+      seqDir = -seqDir;
+    }
+    seqIdx += seqDir;
+    if (seqIdx >= REALISTIC_LIVE_SEQUENCE.length) {
+      seqIdx = REALISTIC_LIVE_SEQUENCE.length - 2;
+      seqDir = -1;
+    } else if (seqIdx < 0) {
+      seqIdx = 1;
+      seqDir = 1;
+    }
+  }
+  tickLiveCount();
+  setInterval(tickLiveCount, 1000);
+
+  /* Prevent horizontal touch swipe shift on mobile */
+  var startX = 0;
+  var startY = 0;
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches && e.touches.length > 0) {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!e.touches || e.touches.length === 0) return;
+    var dx = Math.abs(e.touches[0].clientX - startX);
+    var dy = Math.abs(e.touches[0].clientY - startY);
+    if (dx > dy && !e.target.closest(".modal-body, .queue-list, .ai-multi-list")) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
+  /* =========================================================
+     AI Full-PDF Reader & Editable Tap-to-Change Cards
+     ========================================================= */
+  function countMatches(hay, words) {
+    var n = 0;
+    for (var i = 0; i < words.length; i++) {
+      if (hay.indexOf(words[i]) !== -1) n += 1;
+    }
+    return n;
+  }
+
+  function analyzeFullPdfContent(fileName, customTitle, extractedText) {
+    var raw = ((extractedText || "") + " " + (customTitle || "") + " " + (fileName || "")).trim();
+    var lower = raw.toLowerCase().replace(/[_-]+/g, " ");
+
+    var hasAssameseScript = /[ঀ-৿]/.test(raw);
+    var hasArabicScript = /[؀-ۿ]/.test(raw);
+
+    var assameseScore = countMatches(lower, ["assamese", "axomiya", "asomiya", "assam medium", "অসমীয়া"]) + (hasAssameseScript ? 3 : 0);
+    var arabicScore = countMatches(lower, ["arabic", "arbi", "quran", "hadith", "fiqh", "nahw", "sarf", "islamic"]) + (hasArabicScript ? 3 : 0);
+    var englishMedScore = countMatches(lower, ["english medium", "eng medium", "ncert", "seba english"]);
+
+    var medium = "English Medium";
+    if (assameseScore > arabicScore && assameseScore > 0) {
+      medium = "Assamese Medium";
+    } else if (arabicScore > 0 && !hasAssameseScript) {
+      medium = "English Medium";
+    } else if (englishMedScore > 0) {
+      medium = "English Medium";
+    }
+
+    var className = "Class 10";
+    var clsMatch = raw.match(/(?:class|std|standard|শ্রেণী)\s*([0-9]{1,2}|[১০-১২]{1,2}|x|ix|xi|xii)/i);
+    if (clsMatch) {
+      className = "Class " + clsMatch[1].toUpperCase();
+    }
+
+    var subjList = [
+      { subj: "General Science", book: "Class 10 General Science Textbook", keys: ["general science", "science", "acid", "acids", "base", "bases", "salt", "salts", "chemical", "reaction", "physics", "biology", "electricity", "light", "reflection", "refraction", "reproduce", "environment", "life process", "carbon", "metal"] },
+      { subj: "Arabic", book: "Class 10 Arabic Textbook (SEBA)", keys: ["arabic", "arbi", "quran", "hadith", "fiqh", "nahw", "sarf", "lesson"] },
+      { subj: "Mathematics", book: "Class 10 Mathematics Textbook", keys: ["mathematics", "math", "maths", "quadratic", "algebra", "trigonometry", "geometry", "polynomial", "real number", "arithmetic", "circle", "triangle", "statistics", "probability"] },
+      { subj: "Social Science", book: "Class 10 Social Science (History)", keys: ["social science", "social", "history", "geography", "civics", "political", "economics", "nationalism", "resource", "democracy"] },
+      { subj: "English", book: "First Flight (Class 10)", keys: ["english", "letter to god", "first flight", "footprints", "prose", "poetry", "mandela", "anne frank"] },
+      { subj: "Assamese (MIL)", book: "সাহিত্য চয়ন (Class 10 Assamese)", keys: ["assamese", "sahityar", "borgit", "kirtan", "bhaktimal", "অসমীয়া"] },
+      { subj: "Elective Mathematics", book: "Class 10 Elective Mathematics Textbook", keys: ["elective math", "sets", "matrices", "vectors"] },
+      { subj: "Advanced Mathematics", book: "Class 10 Advanced Mathematics", keys: ["advanced math"] },
+      { subj: "Computer Science", book: "Class 10 Computer Science Textbook", keys: ["computer science", "computer", "html", "networking", "python"] }
+    ];
+
+    var chosenSubj = "Other";
+    var chosenBook = "Class 10 Study Book";
+    var bestPts = 0;
+
+    for (var i = 0; i < subjList.length; i++) {
+      var pts = countMatches(lower, subjList[i].keys);
+      if (pts > bestPts) {
+        bestPts = pts;
+        chosenSubj = subjList[i].subj;
+        chosenBook = subjList[i].book;
+      }
+    }
+
+    if (bestPts === 0) {
+      if (hasArabicScript) {
+        chosenSubj = "Arabic";
+        chosenBook = "Class 10 Arabic Textbook (SEBA)";
+      } else if (assameseScore > 0) {
+        chosenSubj = "Assamese (MIL)";
+        chosenBook = "সাহিত্য চয়ন (Class 10 Assamese)";
+      }
+    }
+
+    var chapMatch = raw.match(/(?:chapter|ch|unit|lesson|অধ্যায়)\s*([0-9]+|[০-৯]+)/i);
+    var chapter = chapMatch ? ("Chapter " + chapMatch[1]) : "General Chapter";
+
+    var cleanBase = (customTitle || fileName || "Study PDF")
+      .replace(/\.pdf$/i, "")
+      .replace(/[-_]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    return {
+      className: className,
+      medium: medium,
+      book: chosenBook,
+      chapter: chapter,
+      subject: chosenSubj,
+      cleanTitle: cleanBase
+    };
+  }
+
+  function extractTextFromBuffer(arrayBuffer) {
+    return new Promise(function (resolve) {
+      if (!window.pdfjsLib || !arrayBuffer) {
+        resolve("");
+        return;
+      }
+      try {
+        var copy = new Uint8Array(arrayBuffer.slice(0));
+        window.pdfjsLib.getDocument({ data: copy }).promise.then(function (pdfDoc) {
+          var maxPages = Math.min(pdfDoc.numPages || 1, 5);
+          if (maxPages === 0) {
+            resolve("");
+            return;
+          }
+          var chunks = [];
+          var done = 0;
+          for (var p = 1; p <= maxPages; p++) {
+            (function (pageNum) {
+              pdfDoc.getPage(pageNum).then(function (page) {
+                return page.getTextContent();
+              }).then(function (content) {
+                var strs = [];
+                for (var j = 0; j < content.items.length; j++) {
+                  if (content.items[j] && content.items[j].str) {
+                    strs.push(content.items[j].str);
+                  }
+                }
+                chunks.push(strs.join(" "));
+              }).catch(function () {}).finally(function () {
+                done += 1;
+                if (done === maxPages) {
+                  resolve(chunks.join(" "));
+                }
+              });
+            })(p);
+          }
+        }).catch(function () {
+          resolve("");
+        });
+      } catch (e) {
+        resolve("");
+      }
+    });
+  }
+
+  function readFileWithProgress(file, onProgress) {
+    return new Promise(function (resolve, reject) {
+      var reader = new FileReader();
+      reader.onprogress = function (ev) {
+        if (ev.lengthComputable && typeof onProgress === "function") {
+          var pct = Math.min(100, Math.round((ev.loaded / ev.total) * 100));
+          onProgress(pct);
+        }
+      };
+      reader.onload = function () {
+        if (typeof onProgress === "function") onProgress(100);
+        resolve(reader.result);
+      };
+      reader.onerror = function () {
+        reject(reader.error || new Error("File read failed"));
+      };
+      reader.readAsArrayBuffer(file);
+    });
+  }
+
+  var SUBJECT_CATALOG = {
+    "General Science": {
+      books: ["Class 10 General Science Textbook", "Class 10 Science Guide & Q&A", "Class 10 Science MCQ Bank"],
+      chapters: ["General Chapter", "Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 6", "Chapter 7", "Chapter 8", "Chapter 9", "Chapter 10", "Chapter 11", "Chapter 12", "Chapter 13", "Chapter 15"]
+    },
+    "Mathematics": {
+      books: ["Class 10 Mathematics Textbook", "Class 10 Maths Practice & Solutions", "Class 10 Maths MCQ Bank"],
+      chapters: ["General Chapter", "Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6", "Chapter 7", "Chapter 8", "Chapter 9", "Chapter 10", "Chapter 12", "Chapter 13", "Chapter 14", "Chapter 15"]
+    },
+    "Social Science": {
+      books: ["Class 10 Social Science (History)", "Class 10 Social Science (Geography)", "Class 10 Social Science (Political Science & Economics)"],
+      chapters: ["General Chapter", "Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6", "Chapter 7", "Chapter 8"]
+    },
+    "English": {
+      books: ["First Flight (Class 10)", "Footprints Without Feet (Class 10)", "English Grammar & Composition"],
+      chapters: ["General Chapter", "Lesson 1", "Lesson 2", "Lesson 3", "Lesson 4", "Lesson 5", "Lesson 6", "Lesson 7", "Lesson 8"]
+    },
+    "Assamese (MIL)": {
+      books: ["সাহিত্য চয়ন (Class 10 Assamese)", "অসমীয়া ব্যাকৰণ আৰু ৰচনা"],
+      chapters: ["General Chapter", "অধ্যায় ১", "অধ্যায় ২", "অধ্যায় ৩", "অধ্যায় ৪", "অধ্যায় ৫", "অধ্যায় ৬"]
+    },
+    "Arabic": {
+      books: ["Class 10 Arabic Textbook (SEBA)", "Arabic Grammar & Translation Guide"],
+      chapters: ["General Chapter", "Lesson 1", "Lesson 2", "Lesson 3", "Lesson 4", "Lesson 5", "Lesson 6", "Lesson 7", "Lesson 8"]
+    },
+    "Elective Mathematics": {
+      books: ["Class 10 Elective Mathematics Textbook", "Elective Maths Solved Guide"],
+      chapters: ["General Chapter", "Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5", "Chapter 6"]
+    },
+    "Advanced Mathematics": {
+      books: ["Class 10 Advanced Mathematics"],
+      chapters: ["General Chapter", "Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5"]
+    },
+    "Computer Science": {
+      books: ["Class 10 Computer Science Textbook"],
+      chapters: ["General Chapter", "Chapter 1", "Chapter 2", "Chapter 3", "Chapter 4", "Chapter 5"]
+    },
+    "Other": {
+      books: ["Class 10 Study Book", "Notes & Question Bank"],
+      chapters: ["General Chapter", "Part 1: Notes", "Part 2: Q&A", "MCQs Only"]
+    }
+  };
+
+  var ALL_MEDIUM_OPTIONS = ["Assamese Medium", "English Medium"];
+  var ALL_SUBJECT_OPTIONS = Object.keys(SUBJECT_CATALOG);
+  var stagedBatch = [];
+
+  function buildOptionsHtml(list, currentVal) {
+    var found = false;
+    var html = "";
+    for (var i = 0; i < list.length; i++) {
+      var val = list[i];
+      if (val === currentVal) found = true;
+      html += '<option value="' + esc(val) + '"' + (val === currentVal ? " selected" : "") + '>' + esc(val) + '</option>';
+    }
+    if (currentVal && !found) {
+      html = '<option value="' + esc(currentVal) + '" selected>' + esc(currentVal) + '</option>' + html;
+    }
+    return html;
+  }
+
+  function renderThumbIntoBox(idx, buffer) {
+    var box = document.getElementById("staged-thumb-" + idx);
+    if (!box || !buffer || !window.pdfjsLib) return;
+    try {
+      var copy = new Uint8Array(buffer.slice(0));
+      window.pdfjsLib.getDocument({ data: copy }).promise.then(function (doc) {
+        return doc.getPage(1).then(function (page) {
+          var vp = page.getViewport({ scale: 0.35 });
+          var canvas = document.createElement("canvas");
+          canvas.width = vp.width;
+          canvas.height = vp.height;
+          var ctx = canvas.getContext("2d");
+          return page.render({ canvasContext: ctx, viewport: vp }).promise.then(function () {
+            box.innerHTML = '<span class="ai-pdf-badge-mini">PDF • ' + (doc.numPages || 1) + 'P</span>';
+            box.insertBefore(canvas, box.firstChild);
+          });
+        });
+      }).catch(function () {});
+    } catch (e) {}
+  }
+
+  function renderEditableBatchCards() {
+    if (!stagedBatch || stagedBatch.length === 0) {
+      els.aiPlacementPreview.textContent =
+        "Select one or multiple PDF files to preview each PDF and auto-detect Medium, Subject, Book, and Chapter.";
+      return;
+    }
+
+    var html = '<div style="margin-bottom:6px;">Selected PDFs (' + stagedBatch.length + ') — Tap thumbnail to preview PDF, or tap any box below to change:</div><div class="ai-multi-list">';
+    for (var i = 0; i < stagedBatch.length; i++) {
+      var item = stagedBatch[i];
+      var m = item.meta;
+      var cat = SUBJECT_CATALOG[m.subject] || SUBJECT_CATALOG["Other"];
+      var sizeKb = Math.max(1, Math.round((item.file.size || 0) / 1024)) + " KB";
+
+      html +=
+        '<div class="ai-item-card" data-batch-idx="' + i + '">' +
+          '<div class="ai-item-top-row">' +
+            '<div class="ai-pdf-thumb-box" id="staged-thumb-' + i + '" data-preview-staged="' + i + '" title="Tap to preview PDF">' +
+              '<span style="font-size:0.75rem;font-weight:800;color:#dc2626;">PDF</span>' +
+              '<span class="ai-pdf-badge-mini">VIEW</span>' +
+            '</div>' +
+            '<div class="ai-file-meta-col">' +
+              '<div class="ai-orig-filename">' + (i + 1) + '. ' + esc(item.file.name) + '</div>' +
+              '<div class="ai-orig-submeta">File Size: ' + esc(sizeKb) + ' • Tap preview to open</div>' +
+              '<input type="text" class="ai-item-title-input" data-batch-field="cleanTitle" data-idx="' + i + '" value="' + esc(m.cleanTitle) + '" placeholder="PDF Title" />' +
+            '</div>' +
+          '</div>' +
+          '<div class="ai-edit-grid">' +
+            '<div class="ai-mini-field">' +
+              '<span class="ai-mini-lbl">1. Medium (Tap to change)</span>' +
+              '<select class="ai-mini-sel" data-batch-field="medium" data-idx="' + i + '">' +
+                buildOptionsHtml(ALL_MEDIUM_OPTIONS, m.medium) +
+              '</select>' +
+            '</div>' +
+            '<div class="ai-mini-field">' +
+              '<span class="ai-mini-lbl">2. Subject (Tap to change)</span>' +
+              '<select class="ai-mini-sel" data-batch-field="subject" data-idx="' + i + '">' +
+                buildOptionsHtml(ALL_SUBJECT_OPTIONS, m.subject) +
+              '</select>' +
+            '</div>' +
+            '<div class="ai-mini-field">' +
+              '<span class="ai-mini-lbl">3. Book (Tap to change)</span>' +
+              '<select class="ai-mini-sel" data-batch-field="book" data-idx="' + i + '">' +
+                buildOptionsHtml(cat.books, m.book) +
+              '</select>' +
+            '</div>' +
+            '<div class="ai-mini-field">' +
+              '<span class="ai-mini-lbl">4. Chapter (Tap to change)</span>' +
+              '<select class="ai-mini-sel" data-batch-field="chapter" data-idx="' + i + '">' +
+                buildOptionsHtml(cat.chapters, m.chapter) +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+    html += '</div>';
+    els.aiPlacementPreview.innerHTML = html;
+
+    for (var j = 0; j < stagedBatch.length; j++) {
+      renderThumbIntoBox(j, stagedBatch[j].buffer);
+    }
+  }
+
+  els.aiPlacementPreview.addEventListener("click", function (e) {
+    var thumb = e.target.closest("[data-preview-staged]");
+    if (!thumb) return;
+    var idx = Number(thumb.getAttribute("data-preview-staged"));
+    var entry = stagedBatch[idx];
+    if (!entry) return;
+    openPdfViewer({
+      title: entry.meta.cleanTitle || entry.file.name,
+      pdfBuffer: entry.buffer
+    });
+  });
+
+  els.aiPlacementPreview.addEventListener("change", function (e) {
+    var ctrl = e.target.closest("[data-batch-field]");
+    if (!ctrl) return;
+    var idx = Number(ctrl.getAttribute("data-idx"));
+    var field = ctrl.getAttribute("data-batch-field");
+    if (!stagedBatch[idx]) return;
+
+    stagedBatch[idx].meta[field] = ctrl.value;
+
+    if (field === "subject") {
+      var newCat = SUBJECT_CATALOG[ctrl.value] || SUBJECT_CATALOG["Other"];
+      stagedBatch[idx].meta.book = newCat.books[0];
+      stagedBatch[idx].meta.chapter = newCat.chapters[0];
+      renderEditableBatchCards();
+    }
+  });
+
+  els.aiPlacementPreview.addEventListener("input", function (e) {
+    var inp = e.target.closest('input[data-batch-field="cleanTitle"]');
+    if (!inp) return;
+    var idx = Number(inp.getAttribute("data-idx"));
+    if (stagedBatch[idx]) {
+      stagedBatch[idx].meta.cleanTitle = inp.value;
+    }
+  });
+
+  els.pdfFileInput.addEventListener("change", function () {
+    var files = els.pdfFileInput.files;
+    if (!files || files.length === 0) return;
+
+    var fileArr = Array.prototype.slice.call(files);
+    stagedBatch = [];
+    els.aiPlacementPreview.textContent = "Reading " + fileArr.length + " PDF file(s)...";
+
+    var idx = 0;
+    function inspectNext() {
+      if (idx >= fileArr.length) {
+        renderEditableBatchCards();
+        showToast(stagedBatch.length + " PDF(s) ready — tap any box to change");
+        return;
+      }
+      var f = fileArr[idx];
+      readFileWithProgress(f, null).then(function (buf) {
+        return extractTextFromBuffer(buf).then(function (txt) {
+          var baseTitle = f.name.replace(/\.pdf$/i, "").replace(/[-_]+/g, " ");
+          var meta = analyzeFullPdfContent(f.name, baseTitle, txt);
+          var cat = SUBJECT_CATALOG[meta.subject] || SUBJECT_CATALOG["Other"];
+          if (cat.books.indexOf(meta.book) === -1) meta.book = cat.books[0];
+          stagedBatch.push({
+            file: f,
+            buffer: buf,
+            meta: meta
+          });
+          idx += 1;
+          inspectNext();
+        });
+      });
+    }
+    inspectNext();
+  });
+
+  els.uploadPdfSubmitBtn.addEventListener("click", function () {
+    if (!state.isAdmin) {
+      showToast("Login required");
+      return;
+    }
+    if (!stagedBatch || stagedBatch.length === 0) {
+      showToast("Please select one or more PDF files first");
+      return;
+    }
+
+    var totalFiles = stagedBatch.length;
+    els.uploadPdfSubmitBtn.disabled = true;
+    els.uploadProgressBox.classList.add("show");
+    els.uploadProgressFill.style.width = "0%";
+    els.uploadProgressPercent.textContent = "0%";
+    els.uploadProgressLabel.textContent = "Uploading " + totalFiles + " PDF(s)...";
+
+    var rowsHtml = "";
+    for (var q = 0; q < totalFiles; q++) {
+      rowsHtml +=
+        '<div class="queue-row" id="qrow-' + q + '">' +
+          '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%;">' + esc(stagedBatch[q].meta.cleanTitle || stagedBatch[q].file.name) + '</span>' +
+          '<strong id="qstat-' + q + '" style="color:#64748b;">0%</strong>' +
+        '</div>';
+    }
+    els.uploadQueueList.innerHTML = rowsHtml;
+
+    var index = 0;
+
+    function processNextFile() {
+      if (index >= totalFiles) {
+        els.uploadProgressFill.style.width = "100%";
+        els.uploadProgressPercent.textContent = "100%";
+        els.uploadProgressLabel.textContent = "All " + totalFiles + " PDF(s) Uploaded!";
+        els.pdfFileInput.value = "";
+        stagedBatch = [];
+        renderEditableBatchCards();
+        els.uploadPdfSubmitBtn.disabled = false;
+        loadAllPdfsFromDb().then(function (rows) {
+          state.items = rows;
+          renderUI();
+          showToast(totalFiles + " PDF(s) uploaded successfully!");
+        });
+        return;
+      }
+
+      var currentIdx = index;
+      var entry = stagedBatch[currentIdx];
+      var file = entry.file;
+      var meta = entry.meta;
+      var statEl = document.getElementById("qstat-" + currentIdx);
+
+      els.uploadProgressLabel.textContent =
+        "Uploading (" + (currentIdx + 1) + "/" + totalFiles + "): " + (meta.cleanTitle || file.name);
+      if (statEl) statEl.textContent = "50%";
+
+      var sizeKb = Math.max(1, Math.round((file.size || 0) / 1024)) + " KB";
+      var record = {
+        id: "pdf-" + Date.now() + "-" + currentIdx + "-" + Math.floor(Math.random() * 10000),
+        title: (meta.cleanTitle || file.name).trim(),
+        medium: meta.medium,
+        subject: meta.subject,
+        book: meta.book,
+        chapter: meta.chapter,
+        className: meta.className || "Class 10",
+        sizeLabel: sizeKb,
+        pdfBuffer: entry.buffer,
+        createdAt: Date.now() + currentIdx
+      };
+
+      savePdfToDb(record).then(function () {
+        var doneOverall = Math.round(((currentIdx + 1) / totalFiles) * 100);
+        els.uploadProgressFill.style.width = doneOverall + "%";
+        els.uploadProgressPercent.textContent = doneOverall + "%";
+        if (statEl) {
+          statEl.style.color = "#16a34a";
+          statEl.textContent = "100%";
+        }
+        index += 1;
+        processNextFile();
+      }).catch(function () {
+        if (statEl) {
+          statEl.style.color = "#dc2626";
+          statEl.textContent = "Failed";
+        }
+        index += 1;
+        processNextFile();
+      });
+    }
+
+    processNextFile();
+  });
+
+  /* =========================================================
+     Catalog Filtering, Rendering, Viewing & Downloading
+     ========================================================= */
+  function getFilteredItems() {
+    var q = state.search.trim().toLowerCase();
+    var out = [];
+    for (var i = 0; i < state.items.length; i++) {
+      var it = state.items[i];
+      if (state.medium !== "ALL" && it.medium !== state.medium) continue;
+      if (state.subject !== "ALL" && it.subject !== state.subject) continue;
+      if (q) {
+        var hay = [it.title, it.medium, it.subject, it.book, it.chapter, it.className].join(" ").toLowerCase();
+        if (hay.indexOf(q) === -1) continue;
+      }
+      out.push(it);
+    }
+    return out;
+  }
+
+  function triggerPdfDownload(pdf) {
+    if (!pdf || !pdf.pdfBuffer) return;
+    var filename = (pdf.title || "study-material").replace(/[^a-zA-Z0-9ঀ-৿_-]+/g, "_") + ".pdf";
+    var blob = new Blob([pdf.pdfBuffer], { type: "application/pdf" });
+    var blobUrl = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 5000);
+  }
+
+  function renderUI() {
+    els.adminPanel.classList.toggle("open", state.isAdmin);
+    if (state.isAdmin) {
+      els.adminToggleBtn.textContent = "Admin Unlocked";
+      els.adminToggleBtn.classList.add("unlocked");
+    } else {
+      els.adminToggleBtn.textContent = "Admin Login";
+      els.adminToggleBtn.classList.remove("unlocked");
+    }
+
+    var filtered = getFilteredItems();
+    els.pdfCountBadge.textContent = filtered.length + (filtered.length === 1 ? " PDF" : " PDFs");
+
+    if (filtered.length === 0) {
+      els.pdfCardsGrid.innerHTML =
+        '<div class="empty-state">' +
+          '<p style="font-weight:700;font-size:0.95rem;">No PDFs uploaded yet.</p>' +
+          '<p style="font-size:0.8rem;margin-top:4px;">Tap Admin Login to upload your PDFs.</p>' +
+        '</div>';
+      return;
+    }
+
+    var html = "";
+    for (var i = 0; i < filtered.length; i++) {
+      var pdf = filtered[i];
+      html +=
+        '<article class="pdf-card" data-open-pdf="' + esc(pdf.id) + '">' +
+          '<button type="button" class="corner-dl" data-dl-pdf="' + esc(pdf.id) + '">Download</button>' +
+          '<div>' +
+            '<div class="tags-line">' +
+              '<span class="tag tag-pdf">PDF</span>' +
+              '<span class="tag tag-med">' + esc(pdf.medium) + '</span>' +
+              '<span class="tag tag-sub">' + esc(pdf.subject) + '</span>' +
+            '</div>' +
+            '<h3 class="pdf-title">' + esc(pdf.title) + '</h3>' +
+            '<p class="pdf-sub" style="margin-top:3px;">' + esc(pdf.book || "Class 10") + ' • ' + esc(pdf.chapter || "General Chapter") + '</p>' +
+          '</div>' +
+          '<div>' +
+            '<div class="pdf-meta"><span>' + esc(pdf.sizeLabel || "PDF") + '</span><span>Tap to view</span></div>' +
+            (state.isAdmin
+              ? '<div class="admin-item-actions">' +
+                  '<button type="button" class="btn-sm" data-edit-pdf="' + esc(pdf.id) + '">Edit</button>' +
+                  '<button type="button" class="btn-sm del" data-del-pdf="' + esc(pdf.id) + '">Delete</button>' +
+                '</div>'
+              : '') +
+          '</div>' +
+        '</article>';
+    }
+    els.pdfCardsGrid.innerHTML = html;
+  }
+
+  var activeViewerPdf = null;
+
+  function openPdfViewer(pdf) {
+    if (!pdf) return;
+    activeViewerPdf = pdf;
+    els.viewerTitle.textContent = pdf.title || "PDF Preview";
+    els.viewerContent.innerHTML = '<div style="font-size:0.85rem;color:#475569;">Rendering PDF pages...</div>';
+    els.pdfViewerModal.classList.add("open");
+
+    if (pdf.pdfBuffer && window.pdfjsLib) {
+      try {
+        var viewCopy = new Uint8Array(pdf.pdfBuffer.slice(0));
+        window.pdfjsLib.getDocument({ data: viewCopy }).promise.then(function (doc) {
+          els.viewerContent.innerHTML = "";
+          var dpr = Math.min(window.devicePixelRatio || 1, 2);
+          for (var p = 1; p <= doc.numPages; p++) {
+            (function (pageNum) {
+              doc.getPage(pageNum).then(function (page) {
+                var vp = page.getViewport({ scale: 1.15 * dpr });
+                var canvas = document.createElement("canvas");
+                canvas.width = vp.width;
+                canvas.height = vp.height;
+                canvas.style.width = "100%";
+                canvas.style.height = "auto";
+                canvas.style.marginBottom = "10px";
+                canvas.style.background = "#ffffff";
+                canvas.style.boxShadow = "0 4px 14px rgba(0,0,0,0.12)";
+                var ctx = canvas.getContext("2d");
+                page.render({ canvasContext: ctx, viewport: vp });
+                els.viewerContent.appendChild(canvas);
+              });
+            })(p);
+          }
+        }).catch(function () {
+          els.viewerContent.innerHTML = '<div style="font-size:0.85rem;color:#dc2626;">Could not render PDF pages. Tap Download above.</div>';
+        });
+      } catch (e) {}
+    }
+  }
+
+  els.viewerDownloadBtn.addEventListener("click", function () {
+    if (activeViewerPdf) triggerPdfDownload(activeViewerPdf);
+  });
+
+  els.adminToggleBtn.addEventListener("click", function () {
+    if (state.isAdmin) {
+      state.isAdmin = false;
+      renderUI();
+      showToast("Logged out");
+      return;
+    }
+    els.passcodeInput.value = "";
+    els.loginModal.classList.add("open");
+    els.passcodeInput.focus();
+  });
+
+  els.logoutAdminBtn.addEventListener("click", function () {
+    state.isAdmin = false;
+    renderUI();
+    showToast("Logged out");
+  });
+
+  els.loginModalClose.addEventListener("click", function () {
+    els.loginModal.classList.remove("open");
+  });
+
+  els.confirmLoginBtn.addEventListener("click", function () {
+    var entered = els.passcodeInput.value.trim();
+    if (entered === ADMIN_PASS) {
+      state.isAdmin = true;
+      els.loginModal.classList.remove("open");
+      renderUI();
+      showToast("Admin unlocked — select PDFs to upload");
+    } else {
+      showToast("Incorrect password");
+    }
+  });
+
+  els.pdfCardsGrid.addEventListener("click", function (e) {
+    var dlBtn = e.target.closest("[data-dl-pdf]");
+    if (dlBtn) {
+      e.stopPropagation();
+      var dlId = dlBtn.getAttribute("data-dl-pdf");
+      for (var d = 0; d < state.items.length; d++) {
+        if (state.items[d].id === dlId) {
+          triggerPdfDownload(state.items[d]);
+          break;
+        }
+      }
+      return;
+    }
+
+    var delBtn = e.target.closest("[data-del-pdf]");
+    if (delBtn && state.isAdmin) {
+      e.stopPropagation();
+      var delId = delBtn.getAttribute("data-del-pdf");
+      deletePdfFromDb(delId).then(function () {
+        state.items = state.items.filter(function (x) { return x.id !== delId; });
+        renderUI();
+        showToast("PDF deleted");
+      });
+      return;
+    }
+
+    var editBtn = e.target.closest("[data-edit-pdf]");
+    if (editBtn && state.isAdmin) {
+      e.stopPropagation();
+      var editId = editBtn.getAttribute("data-edit-pdf");
+      var target = null;
+      for (var i = 0; i < state.items.length; i++) {
+        if (state.items[i].id === editId) {
+          target = state.items[i];
+          break;
+        }
+      }
+      if (!target) return;
+      var nextTitle = window.prompt("New PDF Title:", target.title);
+      if (nextTitle && nextTitle.trim()) target.title = nextTitle.trim();
+      var nextSubj = window.prompt("Subject:", target.subject);
+      if (nextSubj && nextSubj.trim()) target.subject = nextSubj.trim();
+      var nextMed = window.prompt("Medium (English Medium / Assamese Medium):", target.medium);
+      if (nextMed && nextMed.trim()) target.medium = nextMed.trim();
+      var nextBook = window.prompt("Book:", target.book);
+      if (nextBook && nextBook.trim()) target.book = nextBook.trim();
+      var nextChap = window.prompt("Chapter:", target.chapter);
+      if (nextChap && nextChap.trim()) target.chapter = nextChap.trim();
+
+      savePdfToDb(target).then(function () {
+        renderUI();
+        showToast("Updated");
+      });
+      return;
+    }
+
+    var card = e.target.closest("[data-open-pdf]");
+    if (card) {
+      var openId = card.getAttribute("data-open-pdf");
+      for (var j = 0; j < state.items.length; j++) {
+        if (state.items[j].id === openId) {
+          openPdfViewer(state.items[j]);
+          break;
+        }
+      }
+    }
+  });
+
+  els.viewerCloseBtn.addEventListener("click", function () {
+    els.pdfViewerModal.classList.remove("open");
+    els.viewerContent.innerHTML = "";
+    activeViewerPdf = null;
+  });
+
+  els.mediumFilter.addEventListener("change", function (e) {
+    state.medium = e.target.value;
+    renderUI();
+  });
+
+  els.subjectFilter.addEventListener("change", function (e) {
+    state.subject = e.target.value;
+    renderUI();
+  });
+
+  els.searchBox.addEventListener("input", function (e) {
+    state.search = e.target.value;
+    renderUI();
+  });
+
+  loadAllPdfsFromDb().then(function (saved) {
+    state.items = saved;
+    renderUI();
+  });
+})();
+</script>
+</body>
+</html>
